@@ -1,0 +1,44 @@
+.screen.on-letter{cursor:pointer}
+#process{scroll-margin-top:9vh;align-items:start}
+#process .copy{padding-right:2vw}
+#process .copy p{color:#494941}
+#process .stages{position:relative}
+.stage{--wait:0ms;position:relative}
+.stage::before,.stages::after{content:"";height:1px;position:absolute;top:0;left:0;right:0;background:#24241e44;transform:scaleX(0);transform-origin:left;transition:transform .85s var(--ease) var(--wait)}
+.stages::after{top:auto;bottom:0;transition-delay:.43s}
+.stage.in-view::before,.stage:focus-within::before,.stages:has(.stage:last-child.in-view)::after{transform:scaleX(1)}
+.stage button{display:flex;align-items:center;gap:clamp(12px,1.5vw,32px);width:100%;text-align:left;min-height:78px;padding:clamp(19px,1.8vw,36px) 0}
+.stage button:focus-visible{outline:2px solid var(--pop);outline-offset:4px}
+.stage .tiny{width:2em;flex:none;font-variant-numeric:tabular-nums}
+.stage .stage-title{overflow:hidden;letter-spacing:-.045em;font-size:clamp(23px,2.38vw,50px);line-height:1.24;padding:0 .09em .1em 0;margin-bottom:-.1em}
+.stage-title span{display:block;transform:translate3d(0,115%,0);transition:transform .76s var(--ease) calc(var(--wait) + .08s)}
+.stage .tiny,.stage .cross,.stage svg{opacity:0;transition:opacity .48s ease calc(var(--wait) + .12s)}
+.stage.in-view .stage-title span,.stage:focus-within .stage-title span{transform:none}
+.stage.in-view :is(.tiny,.cross,svg),.stage:focus-within :is(.tiny,.cross,svg){opacity:1}
+.stage .cross{width:18px;height:18px;position:relative;flex:none}
+.stage .cross::before,.stage .cross::after{content:"";position:absolute;top:50%;left:0;width:100%;height:1.6px;background:currentColor;transform:translateY(-50%);transition:transform .5s var(--ease)}
+.stage .cross::after{transform:translateY(-50%) rotate(90deg)}
+.stage button[aria-expanded=true] .cross::after{transform:translateY(-50%) rotate(225deg)}
+.stage button[aria-expanded=true] .cross::before{transform:translateY(-50%) rotate(135deg)}
+.stage svg{width:clamp(32px,3.2vw,58px);height:auto;flex:none;margin-left:auto;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.stage .accent{stroke:var(--pop);stroke-width:2.5}
+.stage button:is(:hover,:focus-visible,[aria-expanded=true]) .cross{color:#d94d09}
+.stage .answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .52s var(--ease),opacity .28s ease}
+.stage .answer>div{overflow:hidden}
+.stage .answer p{margin:0 clamp(16px,3vw,50px) clamp(24px,2.4vw,40px) calc(clamp(12px,1.5vw,32px) + 22px);font-size:clamp(15px,1.12vw,20px);color:#56574f;transform:translateY(12px);transition:transform .58s var(--ease)}
+.stage.in-view button[aria-expanded=true]+.answer{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
+.stage.in-view button[aria-expanded=true]+.answer p{transform:translateY(0)}
+/* Reserve space for the first answer even before its entrance. */
+.stage:not(.in-view) button[aria-expanded=true]+.answer{grid-template-rows:1fr}
+.stage.in-view svg .ink{animation:trace .78s var(--ease) calc(var(--wait) + .12s) both}
+.stage.in-view .search{animation:inspect 1.05s var(--ease) var(--wait) both}
+.stage.in-view .layout{animation:place .9s var(--ease) var(--wait) both}
+.stage.in-view .brackets{animation:codeIn .89s var(--ease) var(--wait) both;transform-origin:24px 24px}
+.stage.in-view .launch{animation:takeoff .95s var(--ease) var(--wait) both}
+@keyframes trace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes inspect{0%{transform:translate(10px,5px)}47%{transform:translate(-4px,3px)}100%{transform:none}}
+@keyframes place{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes codeIn{from{transform:scaleX(.33);opacity:0}to{transform:none;opacity:1}}
+@keyframes takeoff{0%{transform:translate(-10px,10px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:800px){.stage .answer p{margin-left:32px}.stage button{min-height:72px}.stage .cross{width:15px;height:15px}.stage .tiny{width:20px}.stage .stage-title{font-size:clamp(20px,6.4vw,30px)}}
+@media(prefers-reduced-motion:reduce){.stage .stage-title span,.stage::before,.stages::after,.stage .answer p{transform:none}.stage :is(.tiny,.cross,svg),.stage button[aria-expanded=true]+.answer{opacity:1}}
