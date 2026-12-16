@@ -4,7 +4,9 @@ async function loadVilla(url,texBase,onProg){
  if(!response.ok)throw Error('Geometry unavailable');
  const raw=await new Response(response.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
  const hl=new DataView(raw).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl))),base=4+hl;
- const loader=new THREE.TextureLoader(),texs=H.tex.map(f=>{const t=loader.load(texBase+f);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;});
+ let version=0;
+ const refresh=()=>{version++};
+ const loader=new THREE.TextureLoader(),texs=H.tex.map(f=>{const t=loader.load(texBase+f,refresh);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;});
  const out=[];
  for(const m of H.meshes){
   const o=m.o,nv=m.nv,ni=m.ni;
@@ -19,7 +21,7 @@ async function loadVilla(url,texBase,onProg){
   g.computeBoundingSphere();g.computeBoundingBox();
   out.push({geo:g,kind:m.kind,color:m.color,tex:m.tex>=0?texs[m.tex]:null,name:m.names[0],n:m.n,mat:m.mat});
  }
- return {parts:out,bbox:H.bbox};
+ return {parts:out,bbox:H.bbox,get version(){return version}};
 }
 
 async function runVilla(canvas,read){
@@ -308,7 +310,20 @@ const mouse={x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5}});
 function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=(canvas.clientWidth||innerWidth)/(canvas.clientHeight||innerHeight);cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-let desiredNight=0,lastPose="",lastRender=0,last=0,lowQ=false,manual=0,manualSun=.48;
+let desiredNight=0,lastPose="",lastRender=0,last=0,manual=0,manualSun=.48;
+// Never put a series of full model and reflection draws in front of user input.
+// Wait without blocking the browser. Keep the last completed frame when idle.
+let fence=null,submittedAt=0,slow=!!software,scaled=false,shadowKey='',lastReflection='';
+R.shadowMap.autoUpdate=false;
+if(water){
+ const reflectScene=water.onBeforeRender;
+ water.onBeforeRender=function(...args){
+  const key=lastPose+'/'+manual.toFixed(3)+'/'+mouse.sx.toFixed(3)+'/'+mouse.sy.toFixed(3);
+  if(key===lastReflection)return;
+  reflectScene.apply(this,args);
+  lastReflection=key;
+ };
+}
 const sunWarm=C('#ffc183'),sunWhite=C('#fff6ea'),sunDusk=C('#ff7b45');
 const sd=new THREE.Vector3(),tmpC=new THREE.Color();
 
@@ -319,10 +334,27 @@ const pads=[[-5,0,10,18],[5,0,10,18],[-14,0,8,18],[10,-18,10,18],[-14,-18,8,18]]
  pad.position.set(x,0,z);pad.castShadow=pad.receiveShadow=true;scene.add(pad);return pad
 });
 function frame(now){
+ try{drawModel(now)}
+ catch(error){
+  canvas.classList.remove('drawn');
+  disableModel();
+  console.warn('Using the courtyard tour',error);
+ }
+}
+function drawModel(now){
  const {t,active,light,build}=read();
- if(!active||document.hidden){setTimeout(()=>requestAnimationFrame(frame),180);return}
- const pose=[build,light,innerWidth,innerHeight].join('/');
- if(lastPose===pose&&Math.abs(manual-(light===0?desiredNight:light===1?0:.96))<.004&&Math.abs(mouse.sx-mouse.x)+Math.abs(mouse.sy-mouse.y)<.02&&now-lastRender<(water&&build>=4.95&&!reduce?40:1400)){
+ if(!active||document.hidden){submittedAt=performance.now();setTimeout(()=>requestAnimationFrame(frame),180);return}
+ if(fence){
+  if(glInfo.clientWaitSync(fence,0,0)===glInfo.TIMEOUT_EXPIRED){
+   requestAnimationFrame(frame);return
+  }
+  glInfo.deleteSync(fence);fence=null;
+  if(performance.now()-submittedAt>240)slow=true;
+ }
+ const pose=[build.toFixed(3),light,innerWidth,innerHeight,v.version].join('/');
+ const settled=Math.abs(manual-(light===0?desiredNight:light===1?0:.96))<.004;
+ const idle=slow||reduce||(Math.abs(mouse.sx-mouse.x)+Math.abs(mouse.sy-mouse.y)<.018&&now-lastRender<(water&&build>=4.95?40:1400));
+ if(lastPose===pose&&settled&&idle){
   requestAnimationFrame(frame);return
  }
  lastPose=pose;
@@ -341,10 +373,10 @@ function frame(now){
  glassLimit.constant=.32+10.35*phase(3.82,4.63);
  poolFallback.material.transparent=true;
  poolFallback.material.opacity=phase(4.55,4.95);
- const mix=1-Math.exp(-dt*5);
+ const mix=slow||!lastRender||reduce?1:1-Math.exp(-dt*5);
  manual+=((light===0?st.nt:light===1?0:.96)-manual)*mix;
  manualSun+=((light===1?.53:light===2?-.05:st.el)-manualSun)*mix;st.nt=manual;st.el=manualSun;
- mouse.sx+=(mouse.x-mouse.sx)*mix;mouse.sy+=(mouse.y-mouse.sy)*mix;
+ if(!slow&&!reduce){mouse.sx+=(mouse.x-mouse.sx)*mix;mouse.sy+=(mouse.y-mouse.sy)*mix}
  const nt=st.nt;
  // Move laterally across the site, descend and pass through the pool court.
  const portrait=clamp01((1.35-cam.aspect)/.90);
@@ -377,13 +409,20 @@ function frame(now){
  if(water)water.material.uniforms.uT.value=reduce?0:now/1000;wind.value=reduce?0:now/1000;
 
  R.toneMappingExposure=1.04+nt*.73;
- if(!lowQ&&lastRender&&now-lastRender>110&&now-lastRender<1200&&PR>1){
-  lowQ=true;R.setPixelRatio(Math.max(1,PR*.72))
+ const key=[Math.min(build,4.95).toFixed(3),manualSun.toFixed(3),st.az.toFixed(3)].join('/');
+ if(shadowKey!==key){R.shadowMap.needsUpdate=true;shadowKey=key}
+ if(slow&&!scaled){
+  R.setPixelRatio(Math.min(PR,Math.sqrt(700000/(innerWidth*innerHeight))));scaled=true;
  }
  lastRender=now;
+ submittedAt=performance.now();
  R.render(scene,cam);
+ if(glInfo.fenceSync){
+  fence=glInfo.fenceSync(glInfo.SYNC_GPU_COMMANDS_COMPLETE,0);glInfo.flush()
+ }
+ if(performance.now()-submittedAt>240)slow=true;
  canvas.classList.add('drawn');
  requestAnimationFrame(frame)
 }
-frame(performance.now())
+requestAnimationFrame(frame)
 }
