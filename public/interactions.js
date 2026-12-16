@@ -96,8 +96,11 @@ function animateProcess(){
    const fill=!pinned?1:Math.min(1,Math.max(0,4*p-i));
    row.style.setProperty('--fill',fill.toFixed(4));
   });
-  if(!pinned)return;
-  const next=Math.min(3,Math.floor(p*4));
+  if(reduce.matches)return;
+  // On a short screen the list moves normally. Advance as it crosses mid-screen.
+  const list=section.querySelector('.stages');
+  const position=pinned?p:Math.min(1,Math.max(0,(h*.5-list.getBoundingClientRect().top)/Math.max(1,list.offsetHeight)));
+  const next=Math.min(3,Math.floor(position*4));
   if(next!==chapter){
    chapter=next;
    show(next);

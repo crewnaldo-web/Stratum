@@ -167,7 +167,7 @@ function courtyardRenderer(canvas,assembly,day,night,invalidate){
    gl.uniform2f(u.gate,gate,gate/aspect);
    gl.uniform3f(u.eye,side,-height,advance);
    gl.uniform2f(u.aim,aimX,aimY);
-   gl.uniform1f(u.built,step((t-.87)/1.37));
+   gl.uniform1f(u.built,step((t-.87)/.76));
    gl.uniform1f(u.complete,t>=4.94?1:0);
    gl.uniform1f(u.nightMix,dusk);
    gl.uniform1f(u.flooded,step((t-4.46)/.46));
