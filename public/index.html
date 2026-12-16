@@ -153,7 +153,7 @@ header{padding-top:max(3.4vh,env(safe-area-inset-top))}
 #back #glide.ready{opacity:1}
 #portal{touch-action:pan-y pinch-zoom}
 @media(min-width:801px){.screen.inside .scene h1{font-size:clamp(54px,7.2vw,130px)}}
-</style><link rel="stylesheet" href="process.css?v=21">
+</style><link rel="stylesheet" href="process.css?v=23">
 <body><div id=top></div><main><div id=film><div class=screen>
 <div id="studioFace" aria-label="Stratum Web Design Studio"><div>STRATUM</div><small>WEB DESIGN STUDIO</small></div><div id=back><div id=zenith></div><div id=court><div class=surround aria-hidden=true><div class=sky></div><div class=depth><div class=filled></div></div></div><div class=plate><img src="day.webp" alt="Villa 610 across the pool" id=base><img id=stills src="night.webp" alt=""><canvas id=pool width=1672 height=266 aria-hidden=true></canvas><canvas id=assembly width=1672 height=941 aria-label="Villa 610 assembly"></canvas></div></div><canvas id=glide aria-hidden=true></canvas><canvas id=gl aria-label="Villa 610 scroll-controlled construction model"></canvas><div class=grade></div></div><svg preserveAspectRatio="none" id="portal" xmlns="http://www.w3.org/2000/svg" viewBox="10 190 900 540" aria-hidden="true"><defs><symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol></defs><path fill-rule="evenodd" fill="#fff" transform="translate(47 386)" d="M-60 -550H880V720H-60ZM107 0H20Q0 0 0 22V71Q0 91 21 91H72V113H0V148H88Q108 148 108 127V77Q108 56 87 56H36V35H107ZM113 0H222V35H186V148H149V35H113ZM228 0H315Q337 0 337 22V74Q337 90 321 92L342 148H302L284 98H265V148H228ZM265 34V65H300V34ZM373 0H434L465 148H426L421 121H386L381 148H343ZM403 29L391 90H416ZM454 0H563V35H527V148H490V35H454ZM570 0H607V113H641V0H678V126Q678 148 657 148H591Q570 148 570 126ZM686 0H739L756 68L773 0H826V148H790V68L770 148H742L722 68V148H686Z"/><path id="flanks" fill="white" opacity="0" transform="translate(47 386)" d="M-60 -550H347V0H372L342 148V720H-60Z M435 -550H890V720H466V148L435 0Z"/></svg><header><a class="brand" href="#top"><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 35V12L20 3l18 9v23M8 35V16l12-6 12 6v19M14 35V20l6-3 6 3v15M20 3v32"/></svg>Stratum</a>
 <nav><a href="#film" id="projectLink">Villa 610 demo</a><a href="#statement">Studio</a><a href="#process">Process</a></nav>
@@ -166,7 +166,7 @@ header{padding-top:max(3.4vh,env(safe-area-inset-top))}
 <button id=replay hidden>Replay film ↻</button><div class=progress></div></div><div id=studio></div></div>
 <section id="statement"><div class=flow><div>Your business.</div><div>Your website.</div><div>Built by Stratum.</div></div></section><div id=layers><div class=pin><div class=desc><div class=eyebrow>Villa 610 &nbsp; / &nbsp; Interactive demo</div><h2>Pull it <br>apart.</h2><p>Slide the villa open to see how the roof, rooms and pool court fit together.</p><input type=range id=splitter aria-label="Separate villa levels" min=0 max=42 value=0><div class="row smalltype"><button id=join>Assembled</button><button id=split>Exploded</button></div></div><img id=plan src="parts/0.webp" alt="Villa 610 sectional model" draggable=false></div></div>
 <section id=study class=reveal><div class=row><h2>From sun to dusk</h2><span class=tiny>Drag to compare</span></div><div class=compare><img src="night.webp" alt="Evening"><img src="day.webp" alt="Afternoon"><small class=tiny>Day</small><small class=tiny>Dusk</small><div class=handle><b class=circle>↔</b></div><input type=range min=0 max=100 value=50 aria-label="Daylight image width"></div></section>
-<section class="split" id=process><div class="copy reveal"><div class=eyebrow>Our process</div><h2>From idea to launch.</h2><p>Stratum designs and builds websites for businesses. Villa 610 is a portfolio demo showing how visitors can explore a project at their own pace.</p></div>
+<section id="process"><div class="split process-pin"><div class="copy reveal"><div class=eyebrow>Our process</div><h2>From idea to launch.</h2><p>Stratum designs and builds websites for businesses. Villa 610 is a portfolio demo showing how visitors can explore a project at their own pace.</p></div>
 <div class="stages">
  <div class="stage">
   <button type="button" aria-expanded="true" aria-controls="stage-01">
@@ -196,7 +196,7 @@ header{padding-top:max(3.4vh,env(safe-area-inset-top))}
   </button>
   <div class="answer" id="stage-04" inert aria-hidden="true"><div><p>We test the pages, links and forms with you before the site goes live.</p></div></div>
  </div>
-</div></section></main>
+</div></div></section></main>
 <div id="contact">
   <div class="closing"><img src="room.webp" alt="The completed villa seen from the living room"></div>
   <footer id="studioContact">
@@ -220,7 +220,7 @@ header{padding-top:max(3.4vh,env(safe-area-inset-top))}
 </div>
 <dialog><div class=row><h3>Website brief</h3><button aria-label="Close" style="font-size:25px">×</button></div><div id=info><p>Download a brief to share with Stratum. Your details stay on this device until you send it.</p><form><label>Name<input name=Name required autocomplete=name maxlength=120></label><label>Email<input name=Email type=email required autocomplete=email></label><select name=Project aria-label="Project type"><option>New website</option><option>Website redesign</option><option>Online store</option><option>Interactive portfolio</option><option>Not sure yet</option></select><textarea name=Brief rows=3 placeholder="Business name, website goals and timeline" aria-label="Project description" required></textarea><button class=pill>Download brief ↓</button><output></output></form></div><p id=credit>Stratum is a web design studio. Villa 610 is an interactive website demo using a third-party sample model. The scroll sequence assembles layers from AI architectural visualizations. The original 3D model is available separately on WebGL devices. Measurements are approximate.</p></dialog>
 
-<script src="interactions.js?v=21"></script><script src="assembly.js?v=21"></script><script src="courtyard.js?v=21"></script><script src="model/three.min.js"></script><script src="model/Reflector.js"></script><script src="engine.js?v=22"></script><script>
+<script src="interactions.js?v=23"></script><script src="assembly.js?v=23"></script><script src="courtyard.js?v=23"></script><script src="model/three.min.js"></script><script src="model/Reflector.js"></script><script src="engine.js?v=23"></script><script>
 const $=s=>document.querySelector(s);let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function menu(open){$('nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').textContent=open?'×':'☰'}
 $('.menu').onclick=()=>menu(!$('nav').classList.contains('open'));$('header').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
@@ -337,9 +337,9 @@ function playIntro(from=0){
   if(document.hidden){prev=0;introRequest=requestAnimationFrame(step);return}
   if(model&&!canvas.classList.contains('drawn')){prev=now;introRequest=requestAnimationFrame(step);return}
   const dt=prev?Math.min(500,now-prev):0;prev=now;
-  if(from===0&&playhead<=.065&&wordmark.holding()){introRequest=requestAnimationFrame(step);return}
+  if(from===0&&playhead===0&&wordmark.holding()){introRequest=requestAnimationFrame(step);return}
   if(delay>0)delay-=dt;
-  else clock=Math.min(duration,clock+Math.min(85,dt));
+  else clock=Math.min(duration,clock+Math.min(playhead<.87?33.34:85,dt));
   const progress=convert(clock,1);
   playhead=progress;const pos=progress;
   scrollTo({top:scrollAt(pos),behavior:'instant'});
@@ -387,7 +387,7 @@ const statement=$('#statement'),phrases=Array.from(statement.querySelectorAll('.
 const back=$('#back'),studioFace=$('#studioFace'),zenith=$('#zenith'),
  surround=$('.surround'),fill=$('.filled'),study=$('#study'),compare=$('.compare'),room=$('.closing'),contact=$('#contact');
 function turnPage(t){
- if(t<7)glide.style.opacity=t<.52&&glide.classList.contains('ready')?ease((t-.12)/.4):'';
+ if(t<7)glide.style.opacity='';
  if(t<7&&!studioFace.style.visibility){statement.style.opacity=0;return}
  if(t<7&&studioFace.style.visibility==='hidden'&&back.style.opacity==='1'&&statement.style.opacity==='0'&&court.style.opacity==='1')return;
  const u=clamp((t-7.04)/.96),lift=ease(u/.84),fade=ease((u-.38)/.51);
@@ -416,7 +416,7 @@ function turnPage(t){
   line.style.transform='translate3d(0,'+((1-q)*75)+'%,0)';
  });
 }
-const loaded=Promise.all([site,raw,day].map(im=>new Promise(resolve=>{
+const loaded=Promise.all([site,raw,day,night].map(im=>new Promise(resolve=>{
  const done=()=>{lastTime=-1;resolve()};
  if(im.complete&&im.naturalWidth){done();return}
  im.addEventListener('load',done,{once:true});
@@ -427,6 +427,15 @@ headline.innerHTML=Array.from(headline.textContent,(c,i)=>'<span aria-hidden="tr
 const arrival=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){cta.classList.add('arrived');arrival.disconnect()}},{threshold:.14});
 arrival.observe(cta);
 
+function openingWindow(u,height){
+ // Accelerate smoothly, then maintain a steady apparent speed through the opening.
+ const ramp=.24;
+ const travel=(u<ramp?u*u/ramp*(1-u/(3*ramp)):u-ramp/3)/(1-ramp/3);
+ const extent=Math.max(30,height/28);
+ const inv=Math.exp(-Math.log(extent)*travel);
+ const focus=(1-inv)/(1-1/extent);
+ return [460-9.5*focus,460+31.5*focus,900*inv,height*inv];
+}
 function animate(){
  requestAnimationFrame(animate);
  const y=scrollY,H=innerHeight,dist=filmLength(),target=convert(duration*clamp(y/dist),1);
@@ -437,7 +446,7 @@ function animate(){
  time=playing?playhead:still||y>dist+H*.1?target:time+Math.sign(gap)*Math.min(limit,Math.abs(gap)*(1-Math.exp(-dt/86)));
  if(!playing&&Math.abs(target-time)<.0005)time=target;
  previousTick=now;
- const nextLight=light===0?ease((time-5.33)/1.60):light===2?1:0;
+ const nextLight=time<4.4?0:light===0?ease((time-5.33)/1.60):light===2?1:0;
  if(dusk!==nextLight){
   lastTime=-1;
   dusk=light===0||still||Math.abs(nextLight-dusk)<.002?nextLight:dusk+(nextLight-dusk)*(1-Math.exp(-dt/110));
@@ -452,6 +461,7 @@ function animate(){
   if(movingWater)drawJourney(time,dusk,now,false,true);
   return;
  }
+ const lastTimeBefore=lastTime;
  lastTime=time;lastScroll=y;lastLive=live;
 
  const t=time,k=Math.round(t),opening=Math.min(t,8-t),inside=opening>.87;
@@ -472,16 +482,14 @@ function animate(){
  const mode=model?(live?'EXIT':'…'):'3D';if(view.textContent!==mode)view.textContent=mode;
  view.setAttribute('aria-pressed',model);
  view.setAttribute('aria-label',model?'Return to courtyard':'Explore the 3D model');
- // Frame the entire word, settle on the A, then travel through its crossbar.
+ // One continuous optical path. The crossbar stays in the same part of
+ // the screen as the word expands, with no halfway stop or change of pivot.
  if(t>.065)wordmark.clear();
  if(t<=.87){
   const u=clamp(t/.87);
   const height=Math.min(1020,Math.max(405,innerHeight/innerWidth*900));
-  const focus=ease(u/.52),through=ease((u-.47)/.53);
-  const zoom=Math.exp(Math.log(3.75)*focus+Math.log(12)*through);
-  $('#flanks').style.opacity=ease((u-.16)/.28);
-  const w=900/zoom,h=height/zoom;
-  const cx=460-9.5*focus,cy=460+31.5*ease((u-.45)/.32);
+  const [cx,cy,w,h]=openingWindow(u,height);
+  $('#flanks').style.opacity=ease((u-.17)/.28);
   portal.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));
  }
  portal.style.visibility=t>.87?'hidden':'visible';
@@ -500,7 +508,7 @@ function animate(){
  const shift=still?0:path.side;
  court.style.transform='translate3d('+(-50-shift*1.8)+'%,'+(-50+(still?0:path.height*3.4))+'%,0) translateY('+(lookUp*105)+'dvh)';
  if(model&&live||still||t>=7.84||!day.naturalWidth||!site.naturalWidth||!raw.naturalWidth)glide.classList.remove('ready');
- else drawJourney(t,dusk,now,true,movingWater);
+ else if(t>.87||lastTimeBefore>.87||lastTimeBefore<0||!glide.classList.contains('ready'))drawJourney(t,dusk,now,true,movingWater);
  glide.style.transform='translate3d(0,'+(lookUp*105)+'dvh,0)';
  glide.style.maskImage=lookUp>0?'linear-gradient(transparent 0%,black '+(14*ease(lookUp*6))+'%)':'none';
  glide.style.webkitMaskImage=glide.style.maskImage;
@@ -528,7 +536,7 @@ function animate(){
 }
 addEventListener('resize',()=>lastTime=-1);animate();
 if(!still&&(!location.hash||location.hash==='#top')&&scrollY<2){
- loaded.then(()=>{
+ Promise.all([loaded,drawJourney.ready]).then(()=>{
   if(!introCancelled&&scrollY<2)playIntro()
  })
 }

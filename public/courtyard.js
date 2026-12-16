@@ -25,7 +25,7 @@ const courtVertex=`
   float facade=mix(terrain,wing,built);
   float depth=max(facade,pool);
   // Leave the canopy in front of the roof and the hillside far behind it.
-  float leaves=(1.-smoothstep(165.,890.,x+.95*y))*(1.-smoothstep(130.,485.,y));
+  float leaves=(1.-smoothstep(165.,890.,x+.95*y))*(1.-smoothstep(110.,284.,y));
   depth=mix(depth,1.65,leaves);
   float z=21./depth;
   pos=vec3((ref-principal)*z/focal,z);
@@ -167,7 +167,7 @@ function courtyardRenderer(canvas,assembly,day,night,invalidate){
    gl.uniform2f(u.gate,gate,gate/aspect);
    gl.uniform3f(u.eye,side,-height,advance);
    gl.uniform2f(u.aim,aimX,aimY);
-   gl.uniform1f(u.built,step((t-.82)/1.42));
+   gl.uniform1f(u.built,step((t-.87)/1.37));
    gl.uniform1f(u.complete,t>=4.94?1:0);
    gl.uniform1f(u.nightMix,dusk);
    gl.uniform1f(u.flooded,step((t-4.46)/.46));
@@ -180,7 +180,7 @@ function courtyardRenderer(canvas,assembly,day,night,invalidate){
    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
   }
  }
- return (t,dusk,ms,changed,moving)=>{
+ const paint=(t,dusk,ms,changed,moving)=>{
   if(failed||!night.naturalWidth||tall.some(im=>!im.naturalWidth))return;
   if(!changed&&(!moving||ms-lastTick<32))return;
   try{
@@ -189,4 +189,8 @@ function courtyardRenderer(canvas,assembly,day,night,invalidate){
    canvas.classList.add('ready');
   }catch(e){failed=true;hide();console.warn('Using courtyard stills',e)}
  };
+
+ // Decode the supporting panoramas before the automatic title movement.
+ paint.ready=Promise.allSettled(tall.map(im=>im.decode?im.decode():Promise.resolve()));
+ return paint;
 }

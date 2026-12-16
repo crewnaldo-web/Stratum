@@ -42,3 +42,39 @@
 @keyframes takeoff{0%{transform:translate(-10px,10px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:800px){.stage .answer p{margin-left:32px}.stage button{min-height:72px}.stage .cross{width:15px;height:15px}.stage .tiny{width:20px}.stage .stage-title{font-size:clamp(20px,6.4vw,30px)}}
 @media(prefers-reduced-motion:reduce){.stage .stage-title span,.stage::before,.stages::after,.stage .answer p{transform:none}.stage :is(.tiny,.cross,svg),.stage button[aria-expanded=true]+.answer{opacity:1}}
+/* The scroll distance is shared equally by four chapters. */
+#process{padding:0 var(--pad);height:288svh;perspective:none;scroll-margin-top:0;overflow-anchor:none}
+.process-pin{position:sticky;top:0;height:100svh;align-items:start;align-content:center}
+.stage{--arrive:0;--fill:0;opacity:var(--arrive);transform:translate3d(0,calc(42px * (1 - var(--arrive))),0)}
+.stage:focus-within{opacity:1;transform:none}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--pop);transform-origin:left;transform:scaleX(var(--fill))}
+.stage .stage-title{transition:transform .53s var(--ease);transform-origin:left}
+.stage.selected .stage-title{transform:translateX(.23em)}
+.stage .tiny{transition:color .28s,opacity .38s}
+.stage.selected .tiny{color:#bd4208;font-weight:700}
+.stage button svg{transition:opacity .38s,transform .48s var(--ease)}
+.stage.selected button svg{transform:translateX(-5px) scale(1.22)}
+.stage .answer p{margin-left:calc(clamp(12px,1.5vw,32px) + 2.15em);max-width:45ch}
+.stage .answer{transition:grid-template-rows .52s var(--ease),opacity .21s ease}
+.stage button[aria-expanded=true]+.answer{opacity:1;grid-template-rows:1fr}
+.stage.in-view button[aria-expanded=true]+.answer{transition-delay:0s,.14s}
+.stage.selected .answer p{transform:none}
+.stage.selected .ink{stroke:var(--pop)}
+@media(max-width:800px){
+ .process-pin{gap:clamp(12px,3svh,28px);grid-template-columns:1fr}
+ #process .copy{padding:0}
+ #process .copy>*+*{margin-top:12px}
+ #process .copy h2{font-size:min(11.8vw,6svh);line-height:.98}
+ #process .copy p{font:400 clamp(14px,1.86svh,16px)/1.4 Arial}
+ .stage button{padding:clamp(9px,1.8svh,15px) 0;min-height:clamp(49px,7.7svh,68px)}
+ .stage .answer p{margin:0 12px 18px 36px;line-height:1.5}
+}
+@media(max-height:600px),(prefers-reduced-motion:reduce){
+ #process{height:auto;padding-block:6svh 10svh}
+ .process-pin{height:auto;position:relative}
+ .stage:not(.selected)::after{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage{opacity:1;transform:none}
+ .stage .answer p{transform:none}
+}

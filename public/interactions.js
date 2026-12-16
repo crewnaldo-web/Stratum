@@ -55,37 +55,64 @@ function openingLetters(portal, screen, motionReduced) {
 }
 
 function animateProcess(){
- const items=[...document.querySelectorAll('#process .stage')];
+ const section=document.getElementById('process');
+ const pin=section.querySelector('.process-pin');
+ const items=[...section.querySelectorAll('.stage')];
+ const buttons=items.map(item=>item.querySelector('button'));
+ const panels=items.map(item=>item.querySelector('.answer'));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const observer=new IntersectionObserver(entries=>{
-  let n=0;
-  for(const {target,isIntersecting,boundingClientRect} of entries){
-   if(isIntersecting){
-    target.style.setProperty('--wait',n++*115+'ms');
-    target.classList.add('in-view');
-   }else if(boundingClientRect.top>0&&!target.contains(document.activeElement)){
-    target.classList.remove('in-view');
-   }
+ let active=0,chapter=-1,request=0;
+ function replay(i){
+  if(reduce.matches)return;
+  for(const anim of buttons[i].querySelector('svg').getAnimations({subtree:true})){
+   anim.currentTime=0;anim.play();
   }
- },{rootMargin:'0px 0px -5% 0px',threshold:.04});
- for(const item of items){
-  const control=item.querySelector('button'),panel=item.querySelector('.answer');
-  observer.observe(item);
-  const icon=control.querySelector('svg');
-  const replay=()=>{
-   if(reduce.matches)return;
-   for(const animation of icon.getAnimations({subtree:true})){
-    animation.currentTime=0;animation.play();
-   }
-  };
-  control.addEventListener('click',()=>{
-   const open=control.getAttribute('aria-expanded')==='false';
-   control.setAttribute('aria-expanded',String(open));
-   panel.inert=!open;
-   panel.setAttribute('aria-hidden',String(!open));
-   if(open)replay();
-  });
-  control.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')replay()});
-  control.addEventListener('focus',()=>{item.classList.add('in-view');replay()});
  }
+ function show(i){
+  active=i;
+  items.forEach((row,j)=>{
+   const open=i===j;
+   buttons[j].setAttribute('aria-expanded',String(open));
+   panels[j].inert=!open;
+   panels[j].setAttribute('aria-hidden',String(!open));
+   row.classList.toggle('selected',open);
+  });
+  if(i>=0)replay(i);
+ }
+ function sync(){
+  request=0;
+  const box=section.getBoundingClientRect(),h=innerHeight;
+  if(box.top>h||box.bottom<0)return;
+  const travel=section.offsetHeight-pin.offsetHeight;
+  const pinned=travel>0&&!reduce.matches;
+  const top=pin.getBoundingClientRect().top;
+  const p=pinned?Math.min(1,Math.max(0,-box.top/travel)):0;
+  items.forEach((row,i)=>{
+   const start=buttons[i].getBoundingClientRect().top;
+   const arrival=Math.min(1,Math.max(0,(h-start)/(.195*h)));
+   const progress=reduce.matches||top<=0?1:arrival;
+   row.classList.toggle('in-view',progress>0||row.contains(document.activeElement));
+   row.style.setProperty('--arrive',progress.toFixed(4));
+   const fill=!pinned?1:Math.min(1,Math.max(0,4*p-i));
+   row.style.setProperty('--fill',fill.toFixed(4));
+  });
+  if(!pinned)return;
+  const next=Math.min(3,Math.floor(p*4));
+  if(next!==chapter){
+   chapter=next;
+   show(next);
+  }
+ }
+ function schedule(){if(!request)request=requestAnimationFrame(sync)}
+ buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>show(active===i?-1:i));
+  button.addEventListener('focus',()=>{items[i].classList.add('in-view');replay(i)});
+  button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')replay(i)});
+ });
+ show(0);
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule,{passive:true});
+ reduce.addEventListener('change',schedule);
+ document.fonts.ready.then(schedule);
+ schedule();
 }
