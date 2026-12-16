@@ -16,16 +16,16 @@
 .stage.in-view .stage-title span,.stage:focus-within .stage-title span{transform:none}
 .stage.in-view :is(.tiny,.cross,svg),.stage:focus-within :is(.tiny,.cross,svg){opacity:1}
 .stage .cross{width:18px;height:18px;position:relative;flex:none}
-.stage .cross::before,.stage .cross::after{content:"";position:absolute;top:50%;left:0;width:100%;height:1.6px;background:currentColor;transform:translateY(-50%);transition:transform .5s var(--ease)}
+.stage .cross::before,.stage .cross::after{content:"";position:absolute;top:50%;left:0;width:100%;height:1.75px;background:currentColor;transform:translateY(-50%);transition:transform .5s var(--ease)}
 .stage .cross::after{transform:translateY(-50%) rotate(90deg)}
 .stage button[aria-expanded=true] .cross::after{transform:translateY(-50%) rotate(225deg)}
 .stage button[aria-expanded=true] .cross::before{transform:translateY(-50%) rotate(135deg)}
-.stage svg{width:clamp(32px,3.2vw,58px);height:auto;flex:none;margin-left:auto;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.stage svg{width:clamp(32px,3.2vw,58px);height:auto;flex:none;margin-left:auto;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .stage .accent{stroke:var(--pop);stroke-width:2.5}
 .stage button:is(:hover,:focus-visible,[aria-expanded=true]) .cross{color:#d94d09}
 .stage .answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .52s var(--ease),opacity .28s ease}
 .stage .answer>div{overflow:hidden}
-.stage .answer p{margin:0 clamp(16px,3vw,50px) clamp(24px,2.4vw,40px) calc(clamp(12px,1.5vw,32px) + 22px);font-size:clamp(15px,1.12vw,20px);color:#56574f;transform:translateY(12px);transition:transform .58s var(--ease)}
+.stage .answer p{margin:0 clamp(16px,3vw,50px) clamp(24px,2.4vw,40px) calc(clamp(12px,1.5vw,32px) + 22px);font-size:clamp(15px,1.12vw,20px);color:#505149;transform:translateY(12px);transition:transform .58s var(--ease)}
 .stage.in-view button[aria-expanded=true]+.answer{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
 .stage.in-view button[aria-expanded=true]+.answer p{transform:translateY(0)}
 /* Reserve space for the first answer even before its entrance. */
@@ -45,7 +45,7 @@
 /* The scroll distance is shared equally by four chapters. */
 #process{padding:0 var(--pad);height:288svh;perspective:none;scroll-margin-top:0;overflow-anchor:none}
 .process-pin{position:sticky;top:0;height:100svh;align-items:start;align-content:center}
-.stage{--arrive:0;--fill:0;opacity:var(--arrive);transform:translate3d(0,calc(42px * (1 - var(--arrive))),0)}
+.stage{--arrive:0;--fill:0;opacity:var(--arrive);transform:translateY(calc(42px * (1 - var(--arrive))))}
 .stage:focus-within{opacity:1;transform:none}
 .stage::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--pop);transform-origin:left;transform:scaleX(var(--fill))}
 .stage .stage-title{transition:transform .53s var(--ease);transform-origin:left}
@@ -54,7 +54,7 @@
 .stage.selected .tiny{color:#bd4208;font-weight:700}
 .stage button svg{transition:opacity .38s,transform .48s var(--ease)}
 .stage.selected button svg{transform:translateX(-5px) scale(1.22)}
-.stage .answer p{margin-left:calc(clamp(12px,1.5vw,32px) + 2.15em);max-width:45ch}
+.stage .answer p{margin-left:calc(clamp(12px,1.5vw,32px) + 22px + clamp(5.29px,.5474vw,11.5px));max-width:45ch}
 .stage .answer{transition:grid-template-rows .52s var(--ease),opacity .21s ease}
 .stage button[aria-expanded=true]+.answer{opacity:1;grid-template-rows:1fr}
 .stage.in-view button[aria-expanded=true]+.answer{transition-delay:0s,.14s}

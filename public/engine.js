@@ -6,7 +6,7 @@ async function loadVilla(url,texBase,onProg){
  const hl=new DataView(raw).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl))),base=4+hl;
  let version=0;
  const refresh=()=>{version++};
- const loader=new THREE.TextureLoader(),texs=H.tex.map(f=>{const t=loader.load(texBase+f,refresh);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;});
+ const loader=new THREE.TextureLoader(),texs=H.tex.map(f=>{const t=loader.load(texBase+f,refresh);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;});
  const out=[];
  for(const m of H.meshes){
   const o=m.o,nv=m.nv,ni=m.ni;
@@ -31,7 +31,7 @@ const R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-per
 const glInfo=R.getContext(),ext=glInfo.getExtension('WEBGL_debug_renderer_info');
 const software=ext&&/swiftshader|llvmpipe|software/i.test(glInfo.getParameter(ext.UNMASKED_RENDERER_WEBGL));
 const small=innerWidth<1000||software;
-const PR=software?.85:Math.min(devicePixelRatio,2,Math.sqrt(1650000/(innerWidth*innerHeight)));
+const PR=software?.85:Math.min(devicePixelRatio,2.5,Math.sqrt(2260000/(innerWidth*innerHeight)));
 R.localClippingEnabled=true;
 R.setPixelRatio(PR);
 R.shadowMap.enabled=!software;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -118,7 +118,7 @@ if(THREE.Reflector&&!software){
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`};
- water=new THREE.Reflector(new THREE.PlaneGeometry(poolSize[0],poolSize[1]),{shader:WS,textureWidth:Math.round(Math.min(small?512:1024,innerWidth*PR)),textureHeight:Math.round(Math.min(small?640:900,innerHeight*PR)),clipBias:.003,color:C('#17404d')});
+ water=new THREE.Reflector(new THREE.PlaneGeometry(poolSize[0],poolSize[1]),{shader:WS,textureWidth:Math.round(Math.min(small?640:1152,innerWidth*PR)),textureHeight:Math.round(Math.min(small?768:960,innerHeight*PR)),clipBias:.003,color:C('#17404d')});
  water.rotation.x=-Math.PI/2;water.position.set(...poolPos);scene.add(water);
 }
 

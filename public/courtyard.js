@@ -48,10 +48,25 @@ const courtFragment=`
  vec3 finished(vec2 q){
   return mix(texture2D(dayImg,q).rgb,texture2D(nightImg,q).rgb,nightMix);
  }
+ // Restore fine edges softened by resampling. Limit the correction to
+ // protect bright stone, dark glazing and the moving reflections.
+ vec3 plateColor(vec2 q){
+  if(complete<.5)return texture2D(buildImg,q).rgb;
+  if(nightMix<=.001)return texture2D(dayImg,q).rgb;
+  if(nightMix>=.999)return texture2D(nightImg,q).rgb;
+  return finished(q);
+ }
  vec3 photograph(vec2 p){
   vec2 q=p/dims;
   q.x=1.-abs(1.-abs(q.x));
-  vec3 c=complete>.5?finished(q):texture2D(buildImg,q).rgb;
+  vec3 c=plateColor(q);
+  if(q.y>.08&&q.y<.735){
+   vec2 dx=vec2(.86/dims.x,0.),dy=vec2(0.,.86/dims.y);
+   vec3 average=.25*(plateColor(q+dx)+plateColor(q-dx)+plateColor(q+dy)+plateColor(q-dy));
+   float detail=dot(c-average,vec3(.2126,.7152,.0722));
+   float weight=smoothstep(.08,.19,q.y)*(1.-smoothstep(.68,.735,q.y));
+   c+=vec3(clamp(detail*.42,-.033,.033)*weight);
+  }
   if(q.y<.182||q.y>.81){
    float start=q.y<.182?1371.:1509.;
    vec2 tall=vec2(q.x,(p.y+start)/3532.);
@@ -156,7 +171,7 @@ function courtyardRenderer(canvas,assembly,day,night,invalidate){
   let uploaded=-1;
   return function draw(t,dusk,ms){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-   const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(2048000/(w*h)));
+   const ratio=Math.min(devicePixelRatio||1,3,Math.sqrt(2880000/(w*h)));
    const W=Math.round(w*ratio),H=Math.round(h*ratio);
    if(canvas.width!==W||canvas.height!==H){
     canvas.width=W;canvas.height=H;gl.viewport(0,0,W,H)
